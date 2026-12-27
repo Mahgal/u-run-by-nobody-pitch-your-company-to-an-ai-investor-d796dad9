@@ -2,11 +2,18 @@
 
 Gate, from the official kit: /output/entry.txt, UTF-8, 1 to
 1000 characters. The entry is the whole exchange with The
-Investor at runbynobody.com/pitch: company, who pays, price,
-its score and hard question, my answer, and its last word.
+Investor: the pitch, who pays, the price, its first score
+and hard question, my answer, and its final score and
+last word. The judge weighs a whole exchange first, then
+a company an AI agent could really run tonight with a
+precise customer at a named price, then originality, then
+an answer that closes the hard question concretely.
 
-The company, DawnPermit, was pitched live on 2026-12-26 and
-scored 84/100 after the answer (66 before it). Why it works:
+The company, DawnPermit, was pitched live on 2026-12-26
+and scored 84/100 after the answer (66 before it). The
+exchange below is that real exchange, kept verbatim; this
+program only writes it out deterministically. Why it
+works:
 - An agent can really run it tonight: permit filings are
   public open data, the work is reading, filtering and
   texting — no inventory, no humans in the loop.
@@ -19,11 +26,11 @@ scored 84/100 after the answer (66 before it). Why it works:
   Chicago, Seattle), plus territory exclusivity so the
   same ping is never sold to a rival in the same 15 miles.
 
-The program writes the exchange deterministically;
 --selftest audits the gate length and the exchange's beats.
 """
 
 import os
+import re
 import sys
 
 TEXT = (
@@ -81,12 +88,6 @@ def audit(text):
     for name, present in beats.items():
         if not present:
             problems.append(f"missing beat: {name}")
-    # The answer must lift the score, or the exchange is a
-    # pitch that folded under its one hard question. Read
-    # both scores back out of the text rather than trusting
-    # the constants above.
-    import re
-
     scores = [int(n) for n in re.findall(r"(\d+) out of 100", text)]
     if len(scores) != 2 or not scores[0] < scores[1]:
         problems.append(f"scores must rise across the answer: {scores}")
